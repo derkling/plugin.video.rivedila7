@@ -35,7 +35,8 @@ TIMEOUT = 10
 def play_live(channel):
     """Play one of the live channels: a fixed manifest, a token for its content id."""
     live = G.LIVE[channel]
-    play(live['manifest'], token_url('LIVE', live['content_id']), G.LANGUAGE(live['label']))
+    play(live['manifest'], token_url('LIVE', live['content_id']),
+         title=G.LANGUAGE(live['label']))
 
 
 def play(manifest, token_url, license_url=None, title='', plot=''):

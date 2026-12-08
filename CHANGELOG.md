@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.1.1 (2026-12-08)
+
+- Fix LA7 Live and LA7 Cinema Live playback, where the channel title was
+  passed as the Widevine license server URL instead of using the configured
+  Conax endpoint.
+
 ## 8.0.0 (2026-11-02)
 
 The add-on reads la7play.it, the site LA7 moved to, instead of scraping the pages of

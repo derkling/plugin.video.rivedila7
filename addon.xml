@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.rivedila7" name="LA7-LA7Cinema" version="8.0.0" provider-name="Luivit, Testato">
+<addon id="plugin.video.rivedila7" name="LA7-LA7Cinema" version="8.1.1" provider-name="Luivit, Testato">
   <requires>
     <import addon="xbmc.python" version="3.0.0"/>
     <import addon="script.module.requests" version="0.0.0"/>
@@ -28,7 +28,10 @@
       <screenshot>resources/screenshots/screenshot-01.jpg</screenshot>
       <screenshot>resources/screenshots/screenshot-02.jpg</screenshot>
     </assets>
-    <news>8.0.0 (2026-11-02)
+    <news>8.1.1 (2026-12-08)
+- Fix LA7 Live and LA7 Cinema Live playback (Widevine license URL was overwritten by the channel title)
+
+8.0.0 (2026-11-02)
 - The add-on reads la7play.it, the site LA7 moved to: listings come from its API and its page data, not from scraped markup
 - Sections: LA7 and LA7 Cinema Live, Replay of the last week, Film, Documentari, Programmi, Search
 - A program page opens the categories it publishes; a category opens its archive, newest first

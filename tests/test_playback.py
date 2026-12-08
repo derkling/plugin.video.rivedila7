@@ -197,14 +197,36 @@ class PlaybackTest(unittest.TestCase):
         self.call('?mode=diretta_la7')
         resolved = harness.RESOLVED[0]
         self.assertTrue(resolved['succeeded'])
-        self.assertEqual(resolved['item'].path,
+        item = resolved['item']
+        self.assertEqual(item.getLabel(), 'string 32002')
+        self.assertEqual(item.path,
                          'https://d15umi5iaezxgx.cloudfront.net/LA7/DRM/DASH/Live.mpd')
+        self.assertEqual(item.mimetype, 'application/dash+xml')
+        self.assertEqual(item.properties['inputstream'], 'inputstream.adaptive')
+        self.assertEqual(item.properties['inputstream.adaptive.license_type'],
+                         'com.widevine.alpha')
+        license_key = item.properties['inputstream.adaptive.license_key']
+        self.assertTrue(license_key.startswith('https://la7.prod.conax.cloud/widevine/license?'),
+                        license_key)
+        self.assertIn('host=la7.prod.conax.cloud', license_key)
+        self.assertIn('preAuthorization=a-token', license_key)
+        self.assertIn('|R{SSM}|', license_key)
         self.assertIn('id=1&contentType=LIVE', self.token.asked[0])
 
     def test_live_cinema_plays_its_own_manifest(self):
         self.call('?mode=diretta_la7cinema')
-        self.assertEqual(harness.RESOLVED[0]['item'].path,
+        resolved = harness.RESOLVED[0]
+        self.assertTrue(resolved['succeeded'])
+        item = resolved['item']
+        self.assertEqual(item.getLabel(), 'string 32009')
+        self.assertEqual(item.path,
                          'https://d15umi5iaezxgx.cloudfront.net/LA7D/DRM/DASH/Live.mpd')
+        license_key = item.properties['inputstream.adaptive.license_key']
+        self.assertTrue(license_key.startswith('https://la7.prod.conax.cloud/widevine/license?'),
+                        license_key)
+        self.assertIn('host=la7.prod.conax.cloud', license_key)
+        self.assertIn('preAuthorization=a-token', license_key)
+        self.assertIn('|R{SSM}|', license_key)
         self.assertIn('id=2&contentType=LIVE', self.token.asked[0])
 
 
